@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dla Oliwii ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Segoe UI',sans-serif;
+background:#2b0a12;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:
+linear-gradient(rgba(43,10,18,0.75),rgba(43,10,18,0.9)),
+url('zdjecie1.jpg') center/cover no-repeat;
+}
+
+.hero h1{
+font-size:2.8rem;
+margin-bottom:15px;
+color:#800020;
+}
+
+.hero p{
+font-size:1.2rem;
+margin-bottom:20px;
+}
+
+/* LICZNIK */
+#counter{
+font-size:1.1rem;
+margin-bottom:25px;
+background:#800020;
+padding:10px 20px;
+border-radius:30px;
+}
+
+/* PRZYCISK */
+button{
+padding:12px 30px;
+background:#800020;
+border:none;
+border-radius:50px;
+color:white;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#a1122f;
+transform:scale(1.05);
+}
+
+/* GALERIA */
+.gallery{
+padding:50px 20px;
+background:#1a050b;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.gallery h2{
+width:100%;
+margin-bottom:20px;
+}
+
+.gallery img{
+width:90%;
+max-width:300px;
+border-radius:20px;
+box-shadow:0 0 25px #800020;
+cursor:pointer;
+transition:0.3s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+/* UKRYTA WIADOMOŚĆ */
+.secret{
+display:none;
+padding:40px 20px;
+background:#3b0d17;
+animation:fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+/* RESPONSYWNOŚĆ */
+@media(min-width:768px){
+.hero h1{font-size:3.5rem;}
+#counter{font-size:1.4rem;}
+.gallery img{max-width:400px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO W TLE -->
+<audio id="backgroundAudio" src="piosenka.mp3" autoplay loop></audio>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Oliwia ❤️</h1>
+<p>
+Jesteś ładniejsza niż na zdjęciach…<br>
+ale najpiękniejsza, gdy jesteś obok mnie.
+</p>
+
+<div id="counter"></div>
+
+<button onclick="showSecret()">Kliknij tutaj 💌</button>
+</section>
+
+<!-- GALERIA -->
+<section class="gallery">
+<h2>Nasze chwile ✨</h2>
+<img src="zdjecie1.jpg" alt="Zdjęcie 1">
+<img src="zdjecie2.jpg" alt="Zdjęcie 2">
+<img src="zdjecie3.jpg" alt="Zdjęcie 3">
+
+</section>
+
+<!-- UKRYTA WIADOMOŚĆ -->
+<section class="secret" id="secretMessage">
+<h2>Dla Ciebie...</h2>
+<p>
+Od 20 lipca 2025 moje życie ma zupełnie inny kolor.<br><br>
+Dziękuję Ci za każdy uśmiech, każde przytulenie
+i każdą chwilę, w której jesteś obok mnie.<br><br>
+Kocham Cię najmocniej na świecie ❤️
+</p>
+</section>
+
+<script>
+// LICZNIK DNI
+const startDate = new Date("July 20, 2025 00:00:00").getTime();
+const counter = document.getElementById("counter");
+
+function updateCounter(){
+const now = new Date().getTime();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+
+counter.innerHTML = `Jesteśmy razem: ${days} dni ${hours} godzin ${minutes} minut ❤️`;
+}
+
+updateCounter();
+setInterval(updateCounter,1000);
+
+// UKRYTA WIADOMOŚĆ
+function showSecret(){
+document.getElementById("secretMessage").style.display="block";
+window.scrollTo({
+top: document.body.scrollHeight,
+behavior: "smooth"
+});
+}
+
+// DODATKOWO: AUTOMATYCZNE WZNOWIENIE MUZYKI NA NIEKTÓRYCH PRZEGLĄDARKACH
+const audio = document.getElementById("backgroundAudio");
+audio.volume = 0.3; // ustaw głośność w tle
+audio.play().catch(() => {
+// niektóre przeglądarki wymagają interakcji użytkownika
+document.body.addEventListener('click', () => audio.play());
+});
+</script>
+
+</body>
+</html>
